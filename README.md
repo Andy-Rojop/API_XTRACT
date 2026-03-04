@@ -25,10 +25,10 @@ La API utiliza análisis de texto y lógica de detección de palabras clave para
 
 ```bash
 # Clonar el repositorio
-git clone <URL_DEL_REPOSITORIO>
+git clone <https://github.com/DanyCabrera/Extract-API>
 
 # Navegar al directorio del proyecto
-cd S4
+cd Extract-API
 ```
 
 ### Instalación
