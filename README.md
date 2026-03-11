@@ -1,106 +1,123 @@
-# Extract API - S4
+# 🧠 Extract API - S4
 
-API de extracción de información y análisis de texto basada en FastAPI. Este proyecto es parte de la tarea S4 del módulo de Inteligencia Artificial.
+API de **extracción de información y análisis de texto** desarrollada con **FastAPI**.  
+Este proyecto forma parte de la **tarea S4 del módulo de Inteligencia Artificial**.
 
-## 📋 Descripción
+---
 
-Extract API es una aplicación que procesa texto en lenguaje natural para:
-- **Extraer entidades nombradas** (personas, organizaciones, fechas, ubicaciones)
-- **Detectar ambigüedad** en la información proporcionada
-- **Generar resúmenes** de la información clave
-- **Sugerir acciones** basadas en el contenido
-- **Proporcionar preguntas de clarificación** cuando sea necesario
+## 📖 Descripción
 
-La API utiliza análisis de texto y lógica de detección de palabras clave para evaluar la claridad y completitud de la información.
+**Extract API** es una aplicación que procesa texto en **lenguaje natural** para:
+
+✨ **Extraer entidades nombradas**
+- Personas
+- Organizaciones
+- Fechas
+- Ubicaciones
+
+🔍 **Detectar ambigüedad** en la información proporcionada  
+
+📝 **Generar resúmenes** con la información más relevante  
+
+⚙️ **Sugerir acciones** basadas en el contenido del texto  
+
+❓ **Generar preguntas de clarificación** cuando la información no es suficiente  
+
+La API utiliza **análisis de texto y detección de palabras clave** para evaluar la claridad y completitud de la información.
+
+---
 
 ## 🚀 Inicio Rápido
 
-### Requisitos Previos
+### 📌 Requisitos Previos
 
-- Python 3.8 o superior
-- pip (gestor de paquetes de Python)
-- Git (para clonar el repositorio)
+Antes de comenzar asegúrate de tener instalado:
 
-### Clonar el Repositorio
+- 🐍 Python 3.8 o superior
+- 📦 pip (gestor de paquetes de Python)
+- 🌐 Git
 
-```bash
-# Clonar el repositorio
-git clone <https://github.com/DanyCabrera/Extract-API>
+---
 
-# Navegar al directorio del proyecto
-cd Extract-API
-```
-
-### Instalación
-
-1. **Crear un entorno virtual (recomendado)**
+## 📥 Clonar el Repositorio
 
 ```bash
-# En Windows
+git clone https://github.com/Andy-Rojop/API_XTRACT
+cd API_EXTRACCION
+⚙️ Instalación
+1️⃣ Crear entorno virtual (recomendado)
+En Windows
 python -m venv venv
 venv\Scripts\activate
-
-# En macOS/Linux
+En macOS / Linux
 python3 -m venv venv
 source venv/bin/activate
-```
-
-2. **Instalar las dependencias**
-
-```bash
+2️⃣ Instalar dependencias
 pip install -r requirements.txt
-```
 
-Este comando instalará todas las librerías necesarias, incluyendo:
-- **FastAPI**: Framework moderno para construir APIs
-- **Uvicorn**: Servidor ASGI para ejecutar la aplicación
-- **Pydantic**: Validación de datos y serialización
-- Y otras dependencias adicionales
+Este comando instalará las librerías necesarias:
 
-## 📦 Estructura del Proyecto
+FastAPI – Framework moderno para APIs
 
-```
+Uvicorn – Servidor para ejecutar la aplicación
+
+Pydantic – Validación de datos
+
+Otras dependencias adicionales
+
+🗂️ Estructura del Proyecto
 S4/
+│
 ├── app/
-│   ├── __pycache__/          # Archivos compilados de Python (generado automáticamente)
-│   ├── main.py               # Archivo principal con los endpoints de la API
-│   └── models.py             # Modelos de datos con Pydantic
-├── requirements.txt          # Dependencias del proyecto
-└── README.md                 # Este archivo
-```
+│   ├── __pycache__/      # Archivos compilados automáticamente
+│   ├── main.py           # Endpoints de la API
+│   └── models.py         # Modelos de datos (Pydantic)
+│
+├── requirements.txt      # Dependencias
+└── README.md             # Documentación del proyecto
+📄 Descripción de Archivos
+📌 main.py
 
-### Descripción de Archivos
+Contiene la aplicación FastAPI con el endpoint principal:
 
-- **`main.py`**: Contiene la aplicación FastAPI con el endpoint principal `/extract` que realiza el procesamiento del texto
-- **`models.py`**: Define los modelos de datos:
-  - `ExtractRequest`: Modelo para solicitudes
-  - `Entity`: Modelo para entidades extraídas
-  - `ExtractResponse`: Modelo para respuestas
+POST /extract
 
-## 🏃 Ejecución / Despliegue
+Encargado de procesar el texto y devolver el análisis.
 
-### Ejecución
-```bash
+📌 models.py
+
+Define los modelos de datos usando Pydantic:
+
+ExtractRequest → modelo de solicitud
+
+Entity → modelo de entidad detectada
+
+ExtractResponse → modelo de respuesta
+
+▶️ Ejecución de la API
+
+Ejecuta el servidor con:
+
 uvicorn app.main:app --reload
-```
-La API estará disponible en: **http://localhost:8000/docs**
 
-## 📡 API Endpoints
+La API estará disponible en:
 
-### POST `/extract`
+http://localhost:8000/docs
 
-Extrae información y entidades de un texto proporcionado.
+La documentación interactiva se genera automáticamente con Swagger UI.
 
-**Request:**
-```json
+📡 Endpoints de la API
+🔹 POST /extract
+
+Extrae información relevante desde un texto.
+
+📤 Request
 {
   "text": "Se realizará una reunión universitaria el próximo mes",
   "domain": "academic"
 }
-```
-
-**Response (Exitosa - Información Ambigua):**
-```json
+📥 Response
+⚠️ Información Ambigua
 {
   "summary": "Se menciona una reunión pero faltan detalles clave como fecha exacta, lugar o responsables.",
   "entities": [
@@ -118,10 +135,7 @@ Extrae información y entidades de un texto proporcionado.
     "¿Quién será responsable de presentar?"
   ]
 }
-```
-
-**Response (Información Clara):**
-```json
+✅ Información Clara
 {
   "summary": "Se programó una reunión universitaria con fecha, lugar y responsable definidos.",
   "entities": [
@@ -150,34 +164,28 @@ Extrae información y entidades de un texto proporcionado.
   "needs_clarification": false,
   "clarifying_questions": []
 }
-```
+🧪 Pruebas de la API
+🔎 Usar Swagger
 
-## 🧪 Pruebas de la API
+Una vez ejecutado el servidor abre:
 
-### Usar Swagger UI (interfaz interactiva)
-
-Una vez que el servidor esté ejecutándose, accede a:
-- **http://localhost:8000/docs**
-
-### Usar cURL
-
-```bash
+http://localhost:8000/docs
+💻 Usar cURL
 curl -X POST "http://localhost:8000/extract" \
   -H "Content-Type: application/json" \
   -d '{"text": "Reunión el próximo mes", "domain": "academic"}'
-```
-
-### Usar Python
-
-```python
+🐍 Usar Python
 import requests
 
 url = "http://localhost:8000/extract"
+
 payload = {
     "text": "Se realizará una reunión el 10 de abril en el auditorio principal",
     "domain": "academic"
 }
 
 response = requests.post(url, json=payload)
+
 print(response.json())
-```
+
+---
